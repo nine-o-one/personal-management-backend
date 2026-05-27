@@ -73,7 +73,7 @@ class AuthService:
         }
         return jwt.encode(payload, self.jwt_secret, algorithm="HS256")
 
-    def verify_token(self, token: str) -> Optional[uuid.UUID]:
+    def verify_token(self, token: str) -> uuid.UUID | None:
         """Decodes and verifies a JWT token. Returns the user_id if valid."""
         try:
             payload = jwt.decode(token, self.jwt_secret, algorithms=["HS256"])
@@ -81,7 +81,7 @@ class AuthService:
         except (jwt.ExpiredSignatureError, jwt.InvalidTokenError, ValueError):
             return None
 
-    def get_user_by_id(self, user_id: uuid.UUID) -> Optional[dict]:
+    def get_user_by_id(self, user_id: uuid.UUID) -> dict | None:
         """Retrieves user profile data from the database."""
         with self.db_session_factory() as session:
             user = session.get(User, user_id)
