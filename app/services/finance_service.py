@@ -101,7 +101,7 @@ class FinanceService:
             # Verify subcategory if provided
             if subcategory_id:
                 subcategory = session.get(FinanceSubcategory, subcategory_id)
-                if not subcategory or subcategory.category_id != category_id:
+                if not subcategory or str(subcategory.category_id) != category_id:
                     raise ValueError("Invalid subcategory selected.")
 
             transaction = FinanceTransaction(
